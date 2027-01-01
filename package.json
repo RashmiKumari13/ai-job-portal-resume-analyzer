@@ -1,0 +1,28 @@
+{
+  "name": "careerpilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareerPilot AI — AI-Powered Job Portal & Resume Intelligence Platform (MERN + TypeScript)",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,cyan \"npm run dev -w @careerpilot/server\" \"npm run dev -w @careerpilot/client\"",
+    "dev:server": "npm run dev -w @careerpilot/server",
+    "dev:client": "npm run dev -w @careerpilot/client",
+    "build": "npm run build -w @careerpilot/shared && npm run build -w @careerpilot/server && npm run build -w @careerpilot/client",
+    "typecheck": "npm run typecheck -w @careerpilot/shared && npm run typecheck -w @careerpilot/server && npm run typecheck -w @careerpilot/client",
+    "test": "npm run test -w @careerpilot/server && npm run test -w @careerpilot/client",
+    "test:server": "npm run test -w @careerpilot/server",
+    "test:client": "npm run test -w @careerpilot/client",
+    "seed": "npm run seed -w @careerpilot/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
